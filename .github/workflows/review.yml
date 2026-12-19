@@ -1,7 +1,7 @@
 # Copy of the product-repo Sayagaki caller.
 # Org secrets: SAYAGAKI_API_TOKEN, SAYAGAKI_GH_APP_PRIVATE_KEY
 # Org vars: SAYAGAKI_URL, SAYAGAKI_GH_APP_ID, optional SAYAGAKI_REF
-# Pin uses: to github-workflows @main until sayagaki-v1 exists.
+# Pin uses: to sunobe @main until sayagaki-v1 exists.
 # Pin sayagaki_ref to a Sayagaki tag or branch (never the pull request head).
 
 name: Sayagaki review
@@ -25,7 +25,7 @@ jobs:
     if: >-
       github.event_name != 'issue_comment' ||
       github.event.issue.pull_request.url != null
-    uses: DataKnifeAI/github-workflows/.github/workflows/sayagaki-review.yml@main
+    uses: DataKnifeAI/sunobe/.github/workflows/sayagaki-review.yml@main
     secrets:
       SAYAGAKI_API_TOKEN: ${{ secrets.SAYAGAKI_API_TOKEN }}
       SAYAGAKI_GH_APP_PRIVATE_KEY: ${{ secrets.SAYAGAKI_GH_APP_PRIVATE_KEY }}
@@ -33,4 +33,4 @@ jobs:
       runner: ${{ vars.SAYAGAKI_RUNNER || 'dkai-nprd' }}
       sayagaki_ref: ${{ vars.SAYAGAKI_REF || 'main' }}
       review_drafts: true
-      wait_for: golangci-lint, go test
+      wait_for: go / lint, go / test
