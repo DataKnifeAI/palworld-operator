@@ -1,11 +1,15 @@
-# GitHub already ran lint/test/build. Harbor publish only.
-# Group CI vars (dk-raas/dkai): HARBOR_REGISTRY, HARBOR_PROJECT,
-# HARBOR_USERNAME, HARBOR_PASSWORD (or DOCKER_AUTH_CONFIG).
+# GitHub already ran lint/test/build.
+# GitLab: Harbor publish, then kubectl set-image on prd-apps.
+# Group CI vars (dk-raas/dkai): HARBOR_*, PRD_APPS_KUBECONFIG.
 
 include:
   - project: dk-raas/dkai/devops/sunobe
     file:
       - /gitlab/publish.yml
+      - /gitlab/deploy.yml
 
 variables:
   IMAGE_NAME: palworld-operator
+  K8S_NAMESPACE: palworld-operator-system
+  DEPLOYMENT_NAME: palworld-operator-controller-manager
+  CONTAINER_NAME: manager
