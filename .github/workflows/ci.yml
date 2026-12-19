@@ -1,0 +1,26 @@
+# GitHub: lint, test, compile. GitLab publishes the image to Harbor.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    uses: DataKnifeAI/sunobe/.github/workflows/go.yml@main
+    with:
+      race: true
+      build_command: go build -o bin/manager cmd/main.go && go build -o bin/server-manager cmd/server-manager/main.go
+
+  mirror:
+    needs: [go]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    uses: DataKnifeAI/sunobe/.github/workflows/mirror.yml@main
+    secrets:
+      GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+    with:
+      gitlab_mirror_path: dk-raas/dkai/game-servers/palworld-operator
