@@ -3,7 +3,7 @@ module github.com/DataKnifeAI/palworld-operator
 go 1.26.0
 
 require (
-	github.com/envoyproxy/gateway v1.6.1
+	github.com/envoyproxy/gateway v1.7.4
 	github.com/robfig/cron/v3 v3.0.1
 	k8s.io/api v0.36.1
 	k8s.io/apimachinery v0.36.1
